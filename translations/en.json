@@ -1,0 +1,378 @@
+{
+  "meta": {
+    "title": "Samjho: understand your legal papers",
+    "description": "Take a photo of a rent agreement, bank notice or court paper and get a plain-language explanation in your own language."
+  },
+  "common": {
+    "appName": "Samjho",
+    "skipToContent": "Skip to main content"
+  },
+  "header": {
+    "tagline": "Legal papers, explained simply",
+    "language": "Language",
+    "chooseLanguage": "Choose a language",
+    "toLight": "Switch to light colours",
+    "toDark": "Switch to dark colours"
+  },
+  "disclaimer": {
+    "label": "Please note",
+    "short": "Samjho explains documents in simple language. It is not legal advice.",
+    "full": "Samjho explains documents in simple language. It is not legal advice and is not a substitute for a lawyer. For decisions that matter, talk to a qualified advocate."
+  },
+  "home": {
+    "eyebrow": "Rent agreements · Bank notices · Court papers · Government letters",
+    "headline": "Understand any legal paper, <underline>in your own language</underline>.",
+    "lead": "Take a photo of the document. Samjho reads it and tells you in plain words what it says, which dates matter, and what you can do next.",
+    "upload": {
+      "title": "Start with your document",
+      "takePhoto": "Take a photo",
+      "chooseFile": "Choose a photo or PDF",
+      "dropHint": "or drag the file here",
+      "dropNow": "Let go to add it",
+      "formats": "Photos or a PDF, up to 10 MB. Up to 10 pages.",
+      "privacy": "Your document is not stored. It is read only to explain it to you, then forgotten.",
+      "pagesTitle": "Your pages",
+      "pageLabel": "Page {number}",
+      "pdfLabel": "PDF file",
+      "rotate": "Turn page {number}",
+      "remove": "Remove page {number}",
+      "addPage": "Add another page",
+      "addFile": "Add more files",
+      "read": "{count, plural, one {Read my document} other {Read my document (# pages)}}",
+      "added": "{count, plural, one {# page added.} other {# pages added.}}",
+      "pdfNote": "From a PDF we read up to 10 pages.",
+      "problems": {
+        "tooBig": "{name} is too big. Each file can be up to 10 MB.",
+        "wrongType": "{name} is not a photo or PDF, so we can't read it.",
+        "tooManyPages": "{name} was not added. A document can have up to 10 pages."
+      }
+    },
+    "examples": {
+      "title": "No document with you? Try a sample",
+      "note": "These are made-up examples, not real documents.",
+      "rent": {
+        "title": "Rent agreement",
+        "meta": "11-month lease, Pune"
+      },
+      "bank": {
+        "title": "Bank recovery notice",
+        "meta": "Unpaid loan instalments"
+      },
+      "summons": {
+        "title": "Court summons",
+        "meta": "With a hearing date"
+      }
+    },
+    "howItWorks": {
+      "title": "How it works",
+      "step1": {
+        "title": "Photograph the paper",
+        "body": "Take a clear photo of each page, or upload a PDF."
+      },
+      "step2": {
+        "title": "Check the words",
+        "body": "We show you the text we read. Fix anything that looks wrong."
+      },
+      "step3": {
+        "title": "Read it simply",
+        "body": "See what it means, the dates that matter and what to do next. Ask a question if anything is unclear."
+      }
+    },
+    "faq": {
+      "title": "Questions people ask",
+      "advice": {
+        "q": "Is this legal advice?",
+        "a": "No. Samjho helps you understand what a document says. It cannot tell you what will happen in your case. For decisions that matter, talk to a qualified advocate, or get free help from legal aid."
+      },
+      "stored": {
+        "q": "Is my document saved anywhere?",
+        "a": "No. Your photos are read on your own phone or computer and never leave it. Only the text is sent securely to the service that writes the explanation, and we do not keep a copy. If you choose to save a document to your history, it stays on this device only."
+      },
+      "documents": {
+        "q": "Which documents does it work with?",
+        "a": "Rent and lease agreements, bank and loan notices, court summons, legal notices, government letters, insurance letters, job offers and contracts. The document can be in English, Hindi or another Indian language."
+      },
+      "freeHelp": {
+        "q": "Can I get free legal help?",
+        "a": "Many people can. Women, children, members of Scheduled Castes and Scheduled Tribes, people with disabilities, industrial workers, people in custody, and people below an income limit can get a free lawyer through the Legal Services Authorities. Call the national helpline <tel>15100</tel> or visit your District Legal Services Authority (DLSA)."
+      }
+    }
+  },
+  "mobileBar": {
+    "label": "Add your document",
+    "takePhoto": "Take a photo",
+    "upload": "Upload",
+    "read": "Read my document"
+  },
+  "progress": {
+    "label": "Your progress",
+    "add": "Add document",
+    "check": "Check the text",
+    "explain": "Explanation",
+    "doneSuffix": "(done)"
+  },
+  "check": {
+    "metaTitle": "Check the text",
+    "reading": {
+      "title": "Reading your document…",
+      "device": "Reading on your device. This can take up to a minute for each page.",
+      "firstTime": "The first time, your phone also downloads the reading tools (about 6 MB).",
+      "preparing": "Getting page {page} ready…",
+      "page": "Reading page {page}…",
+      "fromPdf": "Taking the text from page {page} of the PDF…",
+      "stop": "Stop and go back"
+    },
+    "title": "Is this what your document says?",
+    "intro": "We read this from your pages. If a word or number is wrong, fix it here. Names, dates and amounts matter most.",
+    "sampleIntro": "This is a made-up sample document. You can change the text if you like, then continue.",
+    "textLabel": "Text from your document",
+    "yourPages": "Your pages",
+    "openPage": "Open page {number} in full size",
+    "pageLabel": "Page {number}",
+    "sampleCard": "Sample document",
+    "sampleCardNote": "Made up for trying Samjho. No real person or bank.",
+    "language": "Looks like: {languages}",
+    "pageCount": "{count, plural, one {# page} other {# pages}}",
+    "source": {
+      "pdf-text": "Text taken from the PDF",
+      "tesseract": "Read on your device",
+      "sample": "Sample document"
+    },
+    "truncated": "This document has more than 10 pages. We read the first 10.",
+    "readAgain": "Text looks wrong? Read it from the picture instead",
+    "quality": {
+      "emptyTitle": "We couldn't find any words",
+      "tooShortTitle": "We could only read a few words",
+      "garbledTitle": "The text came out jumbled",
+      "lowConfidenceTitle": "Some words may be wrong",
+      "blockingBody": "Explaining it now would mean guessing, and that could mislead you. A clearer photo will help:",
+      "lowConfidenceBody": "The photo was hard to read in places. Check names, dates and amounts carefully before you continue.",
+      "tip1": "Lay the paper flat, in daylight or bright light.",
+      "tip2": "Hold the phone straight above the page, not at an angle.",
+      "tip3": "Fit the whole page in the photo, and tap the screen to focus.",
+      "retake": "Take a new photo",
+      "pageUnreadableTitle": "{count, plural, one {We couldn't read page {pages}} other {We couldn't read pages {pages}}}",
+      "pageUnreadableBody": "Explaining the document without it could leave out a date or an amount. Take that page again, or type its words into the box below under its page number.",
+      "backToPages": "Go back to your pages"
+    },
+    "ack": "I understand that Samjho explains documents in simple language and is not legal advice.",
+    "ackNeeded": "Please tick the box above first.",
+    "looksRight": "Looks right, explain it",
+    "startOver": "Start again with another document",
+    "empty": {
+      "title": "There's no document here",
+      "body": "We don't keep documents. If you refreshed the page or opened an old link, please add your document again.",
+      "action": "Add a document"
+    },
+    "error": {
+      "title": "We couldn't read this document",
+      "unreadableImage": "This photo couldn't be opened. Try taking it again, or save it as a JPG.",
+      "pdfLocked": "This PDF is protected with a password. Open it, save a copy without the password, and try again.",
+      "pdfUnreadable": "This PDF seems to be damaged. Try photos of the pages instead.",
+      "readingFailed": "Something went wrong while reading. Please try again.",
+      "tryAgain": "Try again",
+      "back": "Go back"
+    },
+    "readAsLabel": "Document in a different language? Read it again as",
+    "readAsButton": "Read again"
+  },
+  "scripts": {
+    "latin": "English",
+    "devanagari": "Hindi or Marathi",
+    "bengali": "Bengali or Assamese",
+    "gurmukhi": "Punjabi",
+    "gujarati": "Gujarati",
+    "odia": "Odia",
+    "tamil": "Tamil",
+    "telugu": "Telugu",
+    "kannada": "Kannada",
+    "malayalam": "Malayalam",
+    "arabic": "Urdu"
+  },
+  "footer": {
+    "legalAidTitle": "Free legal help",
+    "legalAidBody": "Call <tel>15100</tel>, the national legal aid helpline, or visit <link>nalsa.gov.in</link>.",
+    "privacyTitle": "Your privacy",
+    "privacyBody": "We do not store your documents. Anything you save to history stays on your own device.",
+    "copyright": "© Samjho"
+  },
+  "notFound": {
+    "title": "This page isn't here",
+    "body": "The link may be old or mistyped.",
+    "home": "Go to the home page"
+  },
+  "results": {
+    "metaTitle": "Your explanation",
+    "explaining": {
+      "title": "Reading it carefully…",
+      "body": "This usually takes 10–20 seconds.",
+      "s1": "Reading the whole document",
+      "s2": "Finding dates and deadlines",
+      "s3": "Checking each point against your document",
+      "s4": "Writing it in simple words"
+    },
+    "empty": {
+      "title": "There's nothing to explain yet",
+      "body": "We don't keep documents. If you refreshed the page or opened an old link, please add your document again.",
+      "action": "Add a document"
+    },
+    "errors": {
+      "title": "We couldn't explain this right now",
+      "busy": "Many people are using Samjho right now. Please try again in about {seconds} seconds.",
+      "tooLong": "This document is too long to explain in one go. About 4 pages fit right now. Remove pages you don't need, or explain it in parts.",
+      "unreadable": "The text is too unclear to explain safely. Please go back and take a clearer photo.",
+      "badRequest": "Something went wrong while sending your document. Please try again.",
+      "notConfigured": "The explanation service isn't set up yet. If you run this site, add GROQ_API_KEY.",
+      "failed": "Something went wrong while writing the explanation. Please try again.",
+      "offline": "You seem to be offline. Connect to the internet and try again.",
+      "tryAgain": "Try again",
+      "back": "Back to the text"
+    },
+    "toolbar": {
+      "label": "Tools",
+      "language": "Explain in",
+      "readAloud": "Read aloud",
+      "stopReading": "Stop reading",
+      "shareWhatsApp": "Share on WhatsApp",
+      "copy": "Copy summary",
+      "copied": "Copied",
+      "calendar": "Add deadlines to calendar",
+      "print": "Save as PDF or print",
+      "save": "Save on this device",
+      "saved": "Saved on this device",
+      "noVoice": "This device has no voice for this language."
+    },
+    "urgency": {
+      "label": "How urgent",
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High",
+      "urgent": "Urgent",
+      "stamp": "Urgent",
+      "urgentTitle": "This needs action soon",
+      "urgentBody": "Talk to a lawyer or free legal aid today. Many people can get a lawyer for free.",
+      "callAid": "Call free legal aid: 15100",
+      "findHelp": "Find help near you"
+    },
+    "sections": {
+      "whatThisIs": "What this is",
+      "deadlines": "Dates and deadlines",
+      "nextSteps": "What to do next",
+      "whatItMeans": "What it means for you",
+      "redFlags": "Things to watch out for",
+      "original": "Your document, with notes",
+      "findHelp": "Find help",
+      "ask": "Ask a question"
+    },
+    "whatThisIs": {
+      "from": "From: {issuer}",
+      "refs": "Names and numbers",
+      "confidenceLow": "Parts of the text were hard to read, so parts of this explanation may be wrong. Check it against your document.",
+      "confidenceMedium": "Some of the text was unclear. Check names, dates and amounts against your document.",
+      "aiNote": "Written by a computer from your document. It can make mistakes, so check anything important."
+    },
+    "deadlines": {
+      "none": "We didn't find any dates or time limits in this document.",
+      "daysLeft": "{count, plural, =0 {Today} one {1 day left} other {# days left}}",
+      "passed": "{count, plural, one {Passed 1 day ago} other {Passed # days ago}}",
+      "noDate": "No fixed date",
+      "addAll": "Add to calendar"
+    },
+    "nextSteps": {
+      "progress": "{done} of {total} done"
+    },
+    "whatItMeans": {
+      "amounts": "Money mentioned"
+    },
+    "redFlags": {
+      "none": "We didn't spot anything unusual. That doesn't mean everything is fine: a lawyer can check."
+    },
+    "seeInDocument": "See in your document",
+    "original": {
+      "intro": "The marks show where each point comes from. Tap a number to see its note.",
+      "legendKey": "Key point",
+      "legendDeadline": "Date or deadline",
+      "legendFlag": "Watch out",
+      "notes": "Notes",
+      "unmatched": "{count, plural, one {1 point couldn't be matched to exact words in your document, so it isn't marked.} other {# points couldn't be matched to exact words in your document, so they aren't marked.}}"
+    },
+    "share": {
+      "heading": "Explained by Samjho",
+      "deadlines": "Dates and deadlines",
+      "nextSteps": "What to do next",
+      "footer": "Not legal advice. For decisions that matter, talk to a qualified advocate. Free legal aid: call 15100."
+    }
+  },
+  "help": {
+    "legalAidTitle": "Free legal aid",
+    "legalAidBody": "Women, children, people from Scheduled Castes and Scheduled Tribes, people with disabilities, workers, people in custody, and people below an income limit can get a free lawyer from the Legal Services Authority.",
+    "call": "Call 15100",
+    "dlsa": "Find your District Legal Services Authority",
+    "professionalTitle": "Who can help with this",
+    "placeLabel": "Your town, city or pincode (optional)",
+    "placeHint": "Leave it empty to search near where you are.",
+    "search": "Search on Google Maps",
+    "searchFor": "Searching for: {query}",
+    "disclaimer": "Results come from Google Maps. Samjho doesn't check or recommend anyone. Before you hire an advocate, ask for their Bar Council enrolment number."
+  },
+  "chat": {
+    "intro": "Ask anything about this document. Answers are explanations, not legal advice.",
+    "suggestions": {
+      "missDeadline": "What happens if I miss the deadline?",
+      "isNormal": "Is anything in this unusual?",
+      "whatToSay": "What should I say to them?",
+      "draftReply": "Help me write a reply letter"
+    },
+    "label": "Your question",
+    "placeholder": "Type your question…",
+    "send": "Send",
+    "stop": "Stop",
+    "thinking": "Thinking…",
+    "you": "You",
+    "samjho": "Samjho",
+    "copy": "Copy",
+    "copied": "Copied",
+    "clear": "Start over",
+    "errors": {
+      "busy": "Many people are asking questions right now. Please try again in a minute.",
+      "failed": "That didn't work. Please try again.",
+      "offline": "You seem to be offline."
+    }
+  },
+  "footerLinks": {
+    "label": "More",
+    "about": "About and privacy",
+    "history": "Saved documents"
+  },
+  "history": {
+    "metaTitle": "Saved documents",
+    "title": "Saved on this device",
+    "intro": "These stay in this browser only. Nobody else can see them. Clearing your browser data also removes them.",
+    "empty": "You haven't saved any documents. After an explanation, press \"Save on this device\".",
+    "savedOn": "Saved {date}",
+    "open": "Open",
+    "delete": "Delete",
+    "deleteAll": "Delete everything",
+    "confirmText": "This removes every saved document from this device. It can't be undone.",
+    "confirmDeleteAll": "Yes, delete everything",
+    "cancel": "Cancel",
+    "allDeleted": "Everything is deleted.",
+    "unavailable": "Saving isn't available in this browser."
+  },
+  "about": {
+    "metaTitle": "About Samjho and your privacy",
+    "title": "About Samjho",
+    "intro": "Samjho helps people in India understand legal papers: rent agreements, bank notices, court summons, government letters and more. It explains them in simple words, in your own language, and points you to free legal aid.",
+    "privacyTitle": "How your document is handled",
+    "privacy1": "Your photos are read on your own phone or computer. They never leave it.",
+    "privacy2": "Only the text you checked is sent, securely, to Groq, the service that writes the explanation and answers your questions. We don't store it and we don't log it.",
+    "privacy3": "Nothing is saved unless you press \"Save on this device\". Saved documents stay in this browser, and you can delete them at any time.",
+    "privacy4": "Account and ID numbers are hidden in explanations, so a shared summary shows only the last 4 digits.",
+    "limitsTitle": "What Samjho can and can't do",
+    "limits1": "It explains what a document says, in simple words.",
+    "limits2": "It can make mistakes, especially with blurry photos. Always check names, dates and amounts against your document.",
+    "limits3": "It cannot tell you whether you will win, or what a court or bank will decide.",
+    "limits4": "It doesn't check or recommend lawyers. Map results come from Google.",
+    "aidTitle": "Free legal aid"
+  }
+}

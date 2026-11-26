@@ -1,0 +1,371 @@
+/*
+ * Samjho design tokens. Source of truth: DESIGN.md in this folder.
+ * Tailwind's default colours, radii, shadows, sizes and widths are switched off,
+ * so only the tokens below can be used.
+ */
+@import "tailwindcss";
+
+/* ---------- 1. Raw values (swap per theme) ---------- */
+
+:root {
+  color-scheme: light;
+
+  --paper: #f7f4ee;
+  --paper-raised: #fcfaf6;
+  --paper-sunk: #efeae1;
+  --ink: #1b1b1f;
+  --ink-muted: #4f4c46;
+  --ink-faint: #6b665d;
+  --rule: #dcd5c8;
+  --rule-strong: #857c6d;
+  --accent: #1f5d4a;
+  --accent-hover: #174a3b;
+  --accent-soft: #e1ebe4;
+  --on-accent: #f7f4ee;
+  --deadline: #8a5300;
+  --deadline-soft: #f5e2bc;
+  --urgent: #9b3a2b;
+  --urgent-soft: #f3ddd5;
+  --focus: #1f5d4a;
+
+  --lift: rgb(27 27 31 / 0.05);
+  --lift-far: rgb(27 27 31 / 0.12);
+
+  /* Tiled paper grain: tiny SVG, no blend modes, no fixed layers. */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.11 0 0 0 0 0.1 0 0 0 0 0.08 0.14 0 0 0 -0.04'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  /* Hand-drawn underline stroke, in --accent. */
+  --underline-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8.6C34 5.2 66 9.8 101 6.9S168 4.6 198 7.4' fill='none' stroke='%231F5D4A' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
+
+  --duration-quick: 120ms;
+  --duration-calm: 240ms;
+  --duration-slow: 600ms;
+  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Warm charcoal dark mode: follows the system unless the user picks a theme. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #1e1c19;
+    --paper-raised: #26231f;
+    --paper-sunk: #171512;
+    --ink: #ece6da;
+    --ink-muted: #bdb5a7;
+    --ink-faint: #9a9284;
+    --rule: #3a3631;
+    --rule-strong: #80776b;
+    --accent: #86c3aa;
+    --accent-hover: #9dd1bb;
+    --accent-soft: #22382f;
+    --on-accent: #13201b;
+    --deadline: #e6ae5e;
+    --deadline-soft: #3b2e19;
+    --urgent: #e8907e;
+    --urgent-soft: #3e2420;
+    --focus: #9dd1bb;
+    --lift: rgb(0 0 0 / 0.2);
+    --lift-far: rgb(0 0 0 / 0.45);
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 0.95 0 0 0 0 0.85 0.1 0 0 0 -0.03'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    --underline-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8.6C34 5.2 66 9.8 101 6.9S168 4.6 198 7.4' fill='none' stroke='%2386C3AA' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #1e1c19;
+  --paper-raised: #26231f;
+  --paper-sunk: #171512;
+  --ink: #ece6da;
+  --ink-muted: #bdb5a7;
+  --ink-faint: #9a9284;
+  --rule: #3a3631;
+  --rule-strong: #80776b;
+  --accent: #86c3aa;
+  --accent-hover: #9dd1bb;
+  --accent-soft: #22382f;
+  --on-accent: #13201b;
+  --deadline: #e6ae5e;
+  --deadline-soft: #3b2e19;
+  --urgent: #e8907e;
+  --urgent-soft: #3e2420;
+  --focus: #9dd1bb;
+  --lift: rgb(0 0 0 / 0.2);
+  --lift-far: rgb(0 0 0 / 0.45);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 0.95 0 0 0 0 0.85 0.1 0 0 0 -0.03'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --underline-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8.6C34 5.2 66 9.8 101 6.9S168 4.6 198 7.4' fill='none' stroke='%2386C3AA' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+/* ---------- 2. Tailwind theme (only these exist) ---------- */
+
+@theme inline {
+  --color-*: initial;
+  --color-paper: var(--paper);
+  --color-paper-raised: var(--paper-raised);
+  --color-paper-sunk: var(--paper-sunk);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-faint: var(--ink-faint);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-deadline: var(--deadline);
+  --color-deadline-soft: var(--deadline-soft);
+  --color-urgent: var(--urgent);
+  --color-urgent-soft: var(--urgent-soft);
+  --color-focus: var(--focus);
+
+  /* Every script font is in the stack; the browser picks per character. */
+  --font-serif:
+    var(--font-source-serif), var(--font-noto-serif-devanagari), var(--font-noto-serif-gujarati),
+    var(--font-noto-serif-tamil), var(--font-noto-serif-bengali), Georgia, "Noto Serif", serif;
+  --font-sans:
+    var(--font-public-sans), var(--font-noto-sans-devanagari), var(--font-noto-sans-gujarati),
+    var(--font-noto-sans-tamil), var(--font-noto-sans-bengali), system-ui, "Noto Sans", sans-serif;
+
+  --shadow-*: initial;
+  --shadow-sheet: 0 0 0 1px var(--rule), 0 1px 2px var(--lift), 0 12px 28px -18px var(--lift-far);
+  --shadow-overlay: 0 0 0 1px var(--rule), 0 10px 30px -10px var(--lift-far);
+}
+
+@theme {
+  --text-*: initial;
+  --text-caption: 0.9375rem;
+  --text-caption--line-height: 1.45;
+  --text-small: 1rem;
+  --text-small--line-height: 1.5;
+  --text-body: 1.125rem;
+  --text-body--line-height: 1.65;
+  --text-lead: 1.3125rem;
+  --text-lead--line-height: 1.55;
+  --text-h3: 1.5rem;
+  --text-h3--line-height: 1.3;
+  --text-h2: 1.875rem;
+  --text-h2--line-height: 1.2;
+  --text-h1: 2.25rem;
+  --text-h1--line-height: 1.12;
+  --text-display: 3.25rem;
+  --text-display--line-height: 1.05;
+
+  --radius-*: initial;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-full: 9999px;
+
+  --container-*: initial;
+  --container-narrow: 28rem;
+  --container-reading: 37rem;
+  --container-page: 76rem;
+}
+
+/* Indic scripts need extra room for matras and conjuncts. */
+:lang(hi),
+:lang(mr),
+:lang(gu),
+:lang(ta),
+:lang(bn) {
+  --text-caption--line-height: 1.55;
+  --text-small--line-height: 1.6;
+  --text-body--line-height: 1.75;
+  --text-lead--line-height: 1.65;
+  --text-h3--line-height: 1.4;
+  --text-h2--line-height: 1.3;
+  --text-h1--line-height: 1.25;
+  --text-display--line-height: 1.2;
+}
+
+/* Tamil letters are wide and its words long: slightly smaller headings keep lines readable. */
+:lang(ta) {
+  --text-h1: 1.875rem;
+  --text-display: 2.75rem;
+  --text-h2: 1.625rem;
+  --text-h3: 1.3125rem;
+}
+
+/* ---------- 3. Base ---------- */
+
+@layer base {
+  html {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 100%;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    min-height: 100dvh;
+    /* Tamil, Bengali and Gujarati have long compound words that can be wider than a phone.
+       Break a word only when it can't fit on a line by itself. */
+    overflow-wrap: anywhere;
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    background-color: var(--paper);
+    background-image: var(--grain);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    text-wrap: balance;
+  }
+
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+
+  a {
+    color: var(--accent);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    transition: color var(--duration-quick) var(--ease-out-soft);
+  }
+
+  a:hover {
+    color: var(--accent-hover);
+    text-decoration-thickness: 2px;
+  }
+
+  ::selection {
+    background-color: var(--accent-soft);
+    color: var(--ink);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: var(--radius-xs);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ---------- 4. Marks and textures ---------- */
+
+/* Hand-drawn underline for one or two important words per screen. */
+@utility ink-underline {
+  background-image: var(--underline-img);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 0.3em;
+  padding-bottom: 0.14em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Highlighter marks with slightly ragged ends. Used on the annotated original. */
+@utility hl-key {
+  --hl: var(--accent-soft);
+  background-image: linear-gradient(
+    100deg,
+    transparent 0.1em,
+    var(--hl) 0.3em,
+    var(--hl) calc(100% - 0.35em),
+    transparent calc(100% - 0.05em)
+  );
+  padding-inline: 0.25em;
+  border-radius: var(--radius-xs);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+@utility hl-deadline {
+  @apply hl-key;
+  --hl: var(--deadline-soft);
+}
+
+@utility hl-flag {
+  @apply hl-key;
+  --hl: var(--urgent-soft);
+}
+
+/* Round stamp with a double ring: logo mark and "urgent" seal. */
+@utility seal {
+  display: inline-grid;
+  place-items: center;
+  border-radius: var(--radius-full);
+  border: 2px solid currentColor;
+  box-shadow:
+    inset 0 0 0 2px var(--paper),
+    inset 0 0 0 3px currentColor;
+}
+
+/* Bottom padding that clears the phone's home indicator. */
+@utility pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+/* The line that moves down the page while it's being read. Hidden with reduced motion. */
+@keyframes scan {
+  from {
+    top: 0%;
+  }
+  to {
+    top: calc(100% - 2px);
+  }
+}
+
+@utility scan-line {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 2px;
+  background-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+  animation: scan 2.2s var(--ease-out-soft) infinite alternate;
+
+  @media (prefers-reduced-motion: reduce) {
+    display: none;
+  }
+}
+
+/* Results revealing one step at a time (off with reduced motion, see base styles). */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* A highlight someone jumped to from a note. */
+mark:target {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Printing or "Save as PDF": plain paper, no grain, no controls. */
+@media print {
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  @page {
+    margin: 16mm;
+  }
+}

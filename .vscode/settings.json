@@ -1,0 +1,20 @@
+{
+  // Generated folders: rebuilt automatically, never edited by hand.
+  "files.exclude": {
+    ".next": true,
+    "node_modules": true,
+    "**/*.tsbuildinfo": true,
+    "test-results": true,
+    "playwright-report": true
+  },
+
+  // Files that tools require in the project root are folded under a parent file.
+  // Click the arrow next to package.json, next.config.ts or .env.example to see them.
+  "explorer.fileNesting.enabled": true,
+  "explorer.fileNesting.expand": false,
+  "explorer.fileNesting.patterns": {
+    "package.json": "package-lock.json, tsconfig.json, eslint.config.mjs, .gitignore",
+    "next.config.ts": "middleware.ts, next-env.d.ts",
+    ".env.example": ".env.local"
+  }
+}
