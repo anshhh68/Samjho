@@ -2,6 +2,7 @@
 
 import { ArrowRight, Gavel, House, Landmark, type LucideIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { useEffect } from "react";
 import type { SampleKey } from "@/fixtures/samples";
 import { loadSample } from "@/frontend/state/document-store";
 import { Icon } from "@/frontend/ui/Icon";
@@ -17,6 +18,9 @@ const examples: { key: SampleKey; icon: LucideIcon }[] = [
 export function ExampleDocuments() {
   const t = useTranslations("home.examples");
   const router = useRouter();
+
+  // Load the check page ahead of the click, so opening a sample is instant.
+  useEffect(() => router.prefetch("/check"), [router]);
 
   const open = (key: SampleKey) => {
     loadSample(key);

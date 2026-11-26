@@ -1,9 +1,10 @@
 "use client";
 
 import { ArrowRight } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
-import { confirmText, resetDocument } from "@/frontend/state/document-store";
+import { confirmText, explain, resetDocument } from "@/frontend/state/document-store";
+import type { Locale } from "@/shared/languages/locales";
 import { Button } from "@/frontend/ui/Button";
 import { Icon } from "@/frontend/ui/Icon";
 import clsx from "clsx";
@@ -39,6 +40,7 @@ function saveAck() {
 export function ConfirmBar({ blocked }: { blocked: boolean }) {
   const t = useTranslations("check");
   const router = useRouter();
+  const locale = useLocale() as Locale;
   const [acknowledgedBefore, setAcknowledgedBefore] = useState(true);
   const [ticked, setTicked] = useState(false);
   const [showAckError, setShowAckError] = useState(false);
@@ -47,6 +49,9 @@ export function ConfirmBar({ blocked }: { blocked: boolean }) {
   useEffect(() => {
     setAcknowledgedBefore(readAck());
   }, []);
+
+  // Load the results page ahead of the click.
+  useEffect(() => router.prefetch("/results"), [router]);
 
   const onConfirm = () => {
     if (!acknowledgedBefore && !ticked) {
@@ -59,6 +64,8 @@ export function ConfirmBar({ blocked }: { blocked: boolean }) {
       setAcknowledgedBefore(true);
     }
     confirmText();
+    // Ask for the explanation now, so it runs while the results page opens.
+    void explain(locale);
     router.push("/results");
   };
 

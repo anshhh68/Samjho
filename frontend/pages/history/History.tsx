@@ -43,6 +43,9 @@ export function History() {
     void refresh();
   }, [refresh]);
 
+  // Load the results page ahead of opening a saved document.
+  useEffect(() => router.prefetch("/results"), [router]);
+
   const open = (item: SavedDocument) => {
     openSaved(item);
     router.push("/results");

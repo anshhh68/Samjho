@@ -2,7 +2,7 @@
 
 import { ArrowRight, Camera, FileUp, LockKeyhole } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useState, type ChangeEvent, type DragEvent } from "react";
+import { useEffect, useState, type ChangeEvent, type DragEvent } from "react";
 import { addFiles, useDocument, type AddProblem } from "@/frontend/state/document-store";
 import { Button, buttonClasses } from "@/frontend/ui/Button";
 import { Icon } from "@/frontend/ui/Icon";
@@ -21,6 +21,9 @@ export function UploadArea({ className }: { className?: string }) {
   const [addedCount, setAddedCount] = useState(0);
   const hasPages = inputs.length > 0;
   const hasPdf = inputs.some((input) => input.kind === "pdf");
+
+  // Load the check page ahead of "Read my document", so it opens instantly.
+  useEffect(() => router.prefetch("/check"), [router]);
 
   const onFiles = (list: FileList | null) => {
     const files = Array.from(list ?? []);

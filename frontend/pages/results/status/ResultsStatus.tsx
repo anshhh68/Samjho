@@ -41,13 +41,20 @@ export function Explaining() {
               <span
                 aria-hidden
                 className={clsx(
-                  "grid size-6 place-items-center rounded-full border",
-                  finished ? "border-accent bg-accent text-on-accent" : "border-ink",
+                  "grid size-6 shrink-0 place-items-center rounded-full border",
+                  finished
+                    ? "border-accent bg-accent text-on-accent transition-colors duration-(--duration-calm)"
+                    : "step-spinner",
                 )}
               >
-                {finished && <Icon icon={Check} className="size-4" />}
+                {finished && (
+                  <Icon
+                    icon={Check}
+                    className="size-4 animate-[pop-in_var(--duration-calm)_var(--ease-out-soft)]"
+                  />
+                )}
               </span>
-              {t(step)}
+              <span className={finished ? undefined : "breathe"}>{t(step)}</span>
             </li>
           );
         })}

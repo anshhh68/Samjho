@@ -352,6 +352,43 @@
   }
 }
 
+/* The step being worked on while the explanation is written: a slowly turning arc
+   and a label that gently breathes. Both stop with reduced motion (see base styles). */
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes breathe {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@utility step-spinner {
+  border-color: var(--rule-strong);
+  border-top-color: var(--accent);
+  border-width: 2px;
+  animation: spin-slow 1.1s linear infinite;
+}
+
+@utility breathe {
+  animation: breathe 2.4s ease-in-out infinite;
+}
+
+/* A step that has just finished: its tick pops in. */
+@keyframes pop-in {
+  from {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
 /* A highlight someone jumped to from a note. */
 mark:target {
   outline: 2px solid var(--focus);
